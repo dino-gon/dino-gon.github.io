@@ -1,0 +1,180 @@
+/*************************************************
+ * Customer: DIR
+ * File: footer.css
+ * Revision: 0.01
+ * Date: November 2022
+ * Author: Dino Gonatas
+ * Content: Footer and License Style Sheet
+ *
+ ************************************************/
+
+/**
+ * #.# Section title
+ *
+ * Description of section, whether or not it has media queries, etc.
+ */
+
+/* This is a comment about this selector */
+
+/**
+ * #.# Footer
+ *
+ * Display Quotes from external sources and references
+ **/
+
+/* Design tokens for footer (with safe fallbacks) */
+:root {
+  --footer-bg: var(--clr-quote-background, #f9f9f9);
+  --footer-text: var(--clr-quote-text, #222);
+  --footer-quote-padding: 0.6rem 1rem;
+  --footer-font-min: 1.3rem;
+  --footer-font-mid: 1.45rem;
+  --footer-font-max: 1.55rem;
+  --license-bg: var(--clr-license_background, transparent);
+  --license-text: var(--clr-license-text, #666);
+}
+
+/* Footer wrapper */
+.footer {
+  width: 100%;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+}
+
+/* Quote area: mobile-first column layout */
+.foot-quote {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--footer-quote-padding);
+  margin: 0;
+  box-sizing: border-box;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  font-size: clamp(var(--footer-font-min), 1.4vw, var(--footer-font-max));
+}
+
+.foot-quote > * {
+  color: var(--footer-text);
+  padding: 0.25rem 0.5rem;
+  text-align: center;
+}
+
+.foot-text {
+  /* Allow the quote text to flex and take available space; allow it
+     to shrink below its content width when needed (min-width:0). */
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+}
+
+.foot-text::before {
+  content: open-quote;
+}
+.foot-text::after {
+  content: close-quote;
+}
+
+.quoted-source {
+  font-style: italic;
+  /* keep intrinsic width up to a sensible cap so it doesn't consume the panel */
+  flex: 0 0 auto;
+  align-self: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 40ch;
+}
+
+.quoted-source::before {
+  content: "~";
+  margin-right: 0.25rem;
+}
+
+/* Company info & quick links bar */
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 1.4rem;
+  color: var(--footer-text);
+  text-align: center;
+}
+
+.footer-info a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.4rem;
+}
+
+/* License block */
+.license {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.3rem;
+  color: var(--license-text);
+  background-color: var(--license-bg);
+  padding: 0.75rem 1.5rem;
+}
+
+/* At larger screens place quote and source side-by-side */
+@media (min-width: 800px) {
+  .foot-quote {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .foot-text {
+    text-align: left;
+    /* Keep flex sizing but allow expansion to fill remaining space */
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .quoted-source {
+    text-align: right;
+    align-self: flex-end;
+    max-width: 30ch;
+    flex: 0 0 auto;
+  }
+
+  .footer-info {
+    flex-direction: row;
+    text-align: left;
+    padding: 0.9rem 1.5rem;
+  }
+
+  .footer-links {
+    justify-content: flex-end;
+  }
+
+  .license {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.4rem;
+  }
+}
+
+/* Keep the CSS tidy: remove legacy commented properties and rely on tokens above */
