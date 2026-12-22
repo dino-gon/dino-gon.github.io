@@ -126,7 +126,7 @@ function initNavAndFooter() {
   populateMenu();
 
   const id = getValueByName("nav-bar");
-  const quoteFile = "../res/quotes.json";
+  const quoteFile = "res/quotes.json";
   fetch(quoteFile)
     .then((response) => {
       if (!response.ok) throw new Error("HTTP " + response.status);
@@ -174,7 +174,7 @@ function darkModeSelect() {
 function populateMenu() {
   const logoBtn =
     '<a class="nav-brand" href="index.html">' +
-    '<img class="img" src="../image/dg_01.png" alt="">' +
+    '<img class="img" src="image/dg_01.png" alt="">' +
     "<span>DIR Solutions</span></a>";
 
   const homeBtn =
