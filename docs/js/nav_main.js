@@ -54,6 +54,10 @@ function applyThemeClass(isDark) {
   if (document.body) {
     document.body.classList.toggle("dark-mode", isDark);
   }
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) {
+    themeColor.setAttribute("content", isDark ? "#111827" : "#e2e7ea");
+  }
 }
 
 function syncThemeUI() {
@@ -65,7 +69,15 @@ function syncThemeUI() {
 
   const themeToggle = document.querySelector(".theme-toggle");
   if (themeToggle) {
-    themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
+    const actionLabel = isDark ? "Light" : "Dark";
+    themeToggle.innerHTML =
+      '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">' +
+      (isDark
+        ? '<circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path>'
+        : '<path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path>') +
+      "</svg><span>" +
+      actionLabel +
+      "</span>";
     themeToggle.setAttribute(
       "aria-label",
       isDark ? "Switch to light mode" : "Switch to dark mode"
@@ -157,7 +169,15 @@ function darkModeSelect() {
 
   const themeToggle = document.querySelector(".theme-toggle");
   if (themeToggle) {
-    themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
+    const actionLabel = isDark ? "Light" : "Dark";
+    themeToggle.innerHTML =
+      '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">' +
+      (isDark
+        ? '<circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path>'
+        : '<path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path>') +
+      "</svg><span>" +
+      actionLabel +
+      "</span>";
     themeToggle.setAttribute(
       "aria-label",
       isDark ? "Switch to light mode" : "Switch to dark mode"
@@ -219,7 +239,10 @@ function populateMenu() {
     '<a class="menu-button" href="contact.html">Contact</a></div>';
 
   const isDark = document.documentElement.classList.contains("dark-mode");
-  const themeLabel = isDark ? "Light mode" : "Dark mode";
+  const themeLabel = isDark ? "Light" : "Dark";
+  const themeIcon = isDark
+    ? '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>'
+    : '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg>';
   const themeBtn =
     '<button class="dark-button theme-toggle" type="button" onclick="darkModeSelect()" ' +
     'aria-label="Switch to ' +
@@ -227,7 +250,10 @@ function populateMenu() {
     '" aria-pressed="' +
     isDark +
     '">' +
+    themeIcon +
+    "<span>" +
     themeLabel +
+    "</span>" +
     "</button>";
 
   const bar =
@@ -399,7 +425,7 @@ function populateFooter(id, quoteArray) {
     '<div class="footer-info">' +
     '<div class="footer-company">' +
     "<strong>DIR Solutions</strong> · Westville, KwaZulu-Natal, South Africa · " +
-    '<a href="mailto:info@dir-solutions.com">info@dir-solutions.com</a>' +
+    '<a href="mailto:graysinfosys@iafrica.com">info@dir-solutions.com</a>' +
     "</div>" +
     '<nav class="footer-links" aria-label="Footer navigation">' +
     '<a href="development.html">Development</a>' +

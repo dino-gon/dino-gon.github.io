@@ -20,6 +20,7 @@
 
 html {
   font-size: 62.5%;
+  color-scheme: light;
 }
 
 * {
@@ -116,8 +117,9 @@ html {
 
 /* Semantic tokens for dark mode */
 .dark-mode {
+  color-scheme: dark;
   --bg: #111827;
-  --surface: #1f2937;
+  --surface: #273548;
   --surface-border: rgba(243, 244, 246, 0.14);
   --surface-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   --text: #f3f4f6;
@@ -128,7 +130,7 @@ html {
   --focus: #fbbf24;
   --quote-bg: #1e3a5f;
   --quote-text: #f3f4f6;
-  --license-bg: #1f2937;
+  --license-bg: #273548;
   --license-text: #f3f4f6;
   --dark-btn-gradient1: #1f2937;
   --dark-btn-gradient2: #273548;
@@ -142,7 +144,14 @@ html {
   --clr-nav-text: var(--text);
   --clr-nav-btn-hvr: color-mix(in srgb, var(--primary) 12%, var(--surface));
   --clr-nav-text-hvr: var(--text);
-  --clr-background-panels: #1f2937;
+  --clr-nav-btn-text-active: var(--text);
+  --clr-nav-btn-top-active: var(--primary);
+  --clr-nav-btn-bottom-active: #1e3a5f;
+  --clr-drpdwn-background: #273548;
+  --clr-drpdwn-text: #f3f4f6;
+  --clr-drpdwn-background-hvr: #33445a;
+  --clr-drpdwn-text-hvr: #ffffff;
+  --clr-background-panels: #273548;
   --clr-quote_background: var(--quote-bg);
   --clr-quote_text: var(--quote-text);
   --clr-license_background: var(--license-bg);

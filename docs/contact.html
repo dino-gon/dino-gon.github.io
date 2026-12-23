@@ -20,14 +20,14 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://dir-solutions.com/contact.html" />
-    <meta property="og:image" content="https://dir-solutions.com/image/dg_01.png" />
+    <meta
+      property="og:image"
+      content="https://dir-solutions.com/image/dg_01.png"
+    />
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/navigation.css" />
     <link rel="stylesheet" href="css/footer.css" />
-    <script
-      src="js/nav_main.js?main_id=contact"
-      id="nav-bar"
-    ></script>
+    <script src="js/nav_main.js?main_id=contact" id="nav-bar"></script>
   </head>
 
   <body>
@@ -39,7 +39,9 @@
         <div class="about-hero-copy">
           <p class="about-eyebrow">DIR Solutions</p>
           <h1 id="contact-title">Contact</h1>
-          <p class="about-lede">Tell us what you need. We reply to every enquiry within 24 hours.</p>
+          <p class="about-lede">
+            Tell us what you need. We reply to every enquiry within 24 hours.
+          </p>
         </div>
       </section>
 
@@ -47,22 +49,49 @@
         <div>
           <h2>Start an enquiry</h2>
           <form id="enquiry-form" class="enquiry-form">
-            <div class="form-group"><label for="f-name">Name</label><input class="form-control" id="f-name" required /></div>
-            <div class="form-group"><label for="f-company">Company</label><input class="form-control" id="f-company" required /></div>
-            <div class="form-group"><label for="f-email">Email</label><input class="form-control" id="f-email" type="email" required /></div>
-            <div class="form-group"><label for="f-phone">Phone (optional)</label><input class="form-control" id="f-phone" type="tel" /></div>
+            <div class="form-group">
+              <label for="f-name">Name</label
+              ><input class="form-control" id="f-name" required />
+            </div>
+            <div class="form-group">
+              <label for="f-company">Company</label
+              ><input class="form-control" id="f-company" required />
+            </div>
+            <div class="form-group">
+              <label for="f-email">Email</label
+              ><input class="form-control" id="f-email" type="email" required />
+            </div>
+            <div class="form-group">
+              <label for="f-phone">Phone (optional)</label
+              ><input class="form-control" id="f-phone" type="tel" />
+            </div>
             <div class="form-group">
               <label for="f-type">Enquiry type</label>
               <select class="form-control" id="f-type">
                 <option value="product-design">Product design</option>
-                <option value="production-design">Production systems design</option>
+                <option value="production-design">
+                  Production systems design
+                </option>
                 <option value="quality">Quality support</option>
                 <option value="general">General or advisory</option>
               </select>
             </div>
-            <div class="form-group"><label for="f-what">What do you need help with?</label><textarea class="form-control" id="f-what" rows="5" required></textarea></div>
-            <div class="form-group"><label for="f-time">Rough timeline</label><input class="form-control" id="f-time" /></div>
-            <button class="primary-cta" type="submit">Prepare my enquiry</button>
+            <div class="form-group">
+              <label for="f-what">What do you need help with?</label
+              ><textarea
+                class="form-control"
+                id="f-what"
+                rows="5"
+                required
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="f-time">Rough timeline</label
+              ><input class="form-control" id="f-time" />
+            </div>
+            <button class="primary-cta" type="submit">
+              Prepare my enquiry
+            </button>
             <p id="f-note" role="status"></p>
           </form>
         </div>
@@ -70,10 +99,24 @@
         <div>
           <h2>Direct details</h2>
           <p class="contact-direct-row">
-            <span>Email: <a class="about-contact-link" href="mailto:info@dir-solutions.com">info@dir-solutions.com</a></span>
-            <button type="button" class="copy-email-btn" id="copy-email-btn">Copy email</button>
+            <span
+              >Email:
+              <a
+                class="about-contact-link"
+                href="mailto:graysinfosys@iafrica.com"
+                >info@dir-solutions.com</a
+              ></span
+            >
+            <button type="button" class="copy-email-btn" id="copy-email-btn">
+              Copy email
+            </button>
           </p>
-          <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+          <p
+            id="copy-status"
+            class="copy-status"
+            role="status"
+            aria-live="polite"
+          ></p>
           <p>
             Based in Westville, KwaZulu-Natal, Republic of South Africa —
             supporting clients across South Africa and remotely worldwide.
@@ -83,7 +126,9 @@
         <div>
           <h2>What happens next</h2>
           <p>1. We review your enquiry within 24 hours.</p>
-          <p>2. We sign a mutual NDA if needed before reviewing design files.</p>
+          <p>
+            2. We sign a mutual NDA if needed before reviewing design files.
+          </p>
           <p>3. We talk with you and propose a scoped first phase.</p>
           <p>
             <strong>IP ownership:</strong> You retain full ownership of all
@@ -97,28 +142,63 @@
       (function () {
         var q = new URLSearchParams(location.search).get("type");
         var sel = document.getElementById("f-type");
-        if (q) { for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === q) { sel.selectedIndex = i; } } }
-        document.getElementById("enquiry-form").addEventListener("submit", function (e) {
-          e.preventDefault();
-          var v = function (id) { return document.getElementById(id).value; };
-          var subject = "Website enquiry: " + sel.options[sel.selectedIndex].text + " (" + v("f-company") + ")";
-          var body = "Name: " + v("f-name") + "\nCompany: " + v("f-company") + "\nEmail: " + v("f-email") +
-            "\nPhone: " + v("f-phone") + "\nEnquiry type: " + sel.options[sel.selectedIndex].text +
-            "\nTimeline: " + v("f-time") + "\n\nWhat do you need help with?\n" + v("f-what");
-          document.getElementById("f-note").textContent = "Opening your email app. If nothing opens, email or copy info@dir-solutions.com below.";
-          location.href = "mailto:info@dir-solutions.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-        });
+        if (q) {
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value === q) {
+              sel.selectedIndex = i;
+            }
+          }
+        }
+        document
+          .getElementById("enquiry-form")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            var v = function (id) {
+              return document.getElementById(id).value;
+            };
+            var subject =
+              "Website enquiry: " +
+              sel.options[sel.selectedIndex].text +
+              " (" +
+              v("f-company") +
+              ")";
+            var body =
+              "Name: " +
+              v("f-name") +
+              "\nCompany: " +
+              v("f-company") +
+              "\nEmail: " +
+              v("f-email") +
+              "\nPhone: " +
+              v("f-phone") +
+              "\nEnquiry type: " +
+              sel.options[sel.selectedIndex].text +
+              "\nTimeline: " +
+              v("f-time") +
+              "\n\nWhat do you need help with?\n" +
+              v("f-what");
+            document.getElementById("f-note").textContent =
+              "Opening your email app. If nothing opens, email or copy info@dir-solutions.com below.";
+            location.href =
+              "mailto:graysinfosys@iafrica.com?subject=" +
+              encodeURIComponent(subject) +
+              "&body=" +
+              encodeURIComponent(body);
+          });
         var copyBtn = document.getElementById("copy-email-btn");
         if (copyBtn) {
           copyBtn.addEventListener("click", function () {
             var status = document.getElementById("copy-status");
             var email = "info@dir-solutions.com";
             if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(email).then(function () {
-                status.textContent = "Copied " + email + " to clipboard.";
-              }, function () {
-                status.textContent = "Please copy manually: " + email;
-              });
+              navigator.clipboard.writeText(email).then(
+                function () {
+                  status.textContent = "Copied " + email + " to clipboard.";
+                },
+                function () {
+                  status.textContent = "Please copy manually: " + email;
+                },
+              );
             } else {
               status.textContent = "Please copy manually: " + email;
             }
